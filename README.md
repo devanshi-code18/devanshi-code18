@@ -7,7 +7,9 @@ inference systems @ meta. i make llm inference fast and reproducible in vllm and
 - humming: sm80 w4a16 decode tiles ([#218](https://github.com/vllm-project/humming/pull/218))
 
 **in review**
-- inkling 2 batch invariance on a100, h100 and b200 ([#70529](https://github.com/vllm-project/vllm/pull/70529)), prefix-cache race fix ([#70473](https://github.com/vllm-project/vllm/pull/70473))
+- rfc: per-request reproducible inference, `SamplingParams(reproducible=True)` ([#70917](https://github.com/vllm-project/vllm/issues/70917))
+- bit-exact rl: sampler logprobs == trainer logprobs, 0 of 1.89m tokens differ over 100 grpo steps ([#70920](https://github.com/vllm-project/vllm/pull/70920))
+- inkling 2 batch invariance on a100, h100 and b200 ([#70529](https://github.com/vllm-project/vllm/pull/70529)), prefix-cache race fix ([#70473](https://github.com/vllm-project/vllm/pull/70473)), per-request loop count ([#70924](https://github.com/vllm-project/vllm/pull/70924))
 - batch-invariant split-kv decode for triton attention: 32k decode 70 -> 15 ms on a100 ([#69886](https://github.com/vllm-project/vllm/pull/69886))
 - fa4 softcap: gemma-2 decode 63.7 -> 13.1 ms on b200 ([#3244](https://github.com/Dao-AILab/flash-attention/pull/3244))
 
