@@ -1,0 +1,14 @@
+inference systems @ meta. i make llm inference fast and reproducible in vllm and pytorch: batch-invariant kernels, exact prefix caching, speculative decoding.
+
+**merged**
+- vllm: silent wrong outputs in torchao awq ([#69002](https://github.com/vllm-project/vllm/pull/69002)), torchao backend deprecation ([#69066](https://github.com/vllm-project/vllm/pull/69066)), bench serve warmups out of the prefix cache ([#66701](https://github.com/vllm-project/vllm/pull/66701)), n>1 prefill cache stats ([#66720](https://github.com/vllm-project/vllm/pull/66720))
+- flash-attention: sm100 sliding-window split planning ([#3241](https://github.com/Dao-AILab/flash-attention/pull/3241))
+- pytorch/ao: fork-safe, cuda-free imports ([#5088](https://github.com/pytorch/ao/pull/5088), [#5087](https://github.com/pytorch/ao/pull/5087)), `torch.equal` for ao tensors ([#5152](https://github.com/pytorch/ao/pull/5152))
+- humming: sm80 w4a16 decode tiles ([#218](https://github.com/vllm-project/humming/pull/218))
+
+**in review**
+- inkling 2 batch invariance on a100, h100 and b200 ([#70529](https://github.com/vllm-project/vllm/pull/70529)), prefix-cache race fix ([#70473](https://github.com/vllm-project/vllm/pull/70473))
+- batch-invariant split-kv decode for triton attention: 32k decode 70 -> 15 ms on a100 ([#69886](https://github.com/vllm-project/vllm/pull/69886))
+- fa4 softcap: gemma-2 decode 63.7 -> 13.1 ms on b200 ([#3244](https://github.com/Dao-AILab/flash-attention/pull/3244))
+
+[site](https://devanshi-code18.github.io) · [x](https://x.com/_devanshijain)
