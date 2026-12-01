@@ -1,5 +1,7 @@
 inference systems @ meta. i make llm inference fast and reproducible in vllm and pytorch: batch-invariant kernels, exact prefix caching, speculative decoding.
 
+**project**: [bitexact-rl](https://github.com/devanshi-code18/bitexact-rl), true on-policy rl with vllm: sampler logprobs == trainer logprobs on 4,306,328/4,306,328 tokens over 200 grpo steps.
+
 **merged**
 - vllm: silent wrong outputs in torchao awq ([#69002](https://github.com/vllm-project/vllm/pull/69002)), torchao backend deprecation ([#69066](https://github.com/vllm-project/vllm/pull/69066)), bench serve warmups out of the prefix cache ([#66701](https://github.com/vllm-project/vllm/pull/66701)), n>1 prefill cache stats ([#66720](https://github.com/vllm-project/vllm/pull/66720))
 - flash-attention: sm100 sliding-window split planning ([#3241](https://github.com/Dao-AILab/flash-attention/pull/3241))
