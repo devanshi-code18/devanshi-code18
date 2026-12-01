@@ -11,8 +11,8 @@ inference systems @ meta. i make llm inference fast and reproducible in vllm and
 **in review**
 - rfc: per-request reproducible inference, `SamplingParams(reproducible=True)` ([#70917](https://github.com/vllm-project/vllm/issues/70917))
 - bit-exact rl: sampler logprobs == trainer logprobs, 0 of 1.89m tokens differ over 100 grpo steps ([#70920](https://github.com/vllm-project/vllm/pull/70920))
-- inkling 2 batch invariance on a100, h100 and b200 ([#70529](https://github.com/vllm-project/vllm/pull/70529)), prefix-cache race fix ([#70473](https://github.com/vllm-project/vllm/pull/70473)), per-request loop count ([#70924](https://github.com/vllm-project/vllm/pull/70924))
-- batch-invariant split-kv decode for triton attention: 32k decode 70 -> 15 ms on a100 ([#69886](https://github.com/vllm-project/vllm/pull/69886))
-- fa4 softcap: gemma-2 decode 63.7 -> 13.1 ms on b200 ([#3244](https://github.com/Dao-AILab/flash-attention/pull/3244))
+- inkling 2 batch invariance (tp 1 on a100, h100, b200; tp 2 on h100) ([#70529](https://github.com/vllm-project/vllm/pull/70529)), prefix-cache race fix ([#70473](https://github.com/vllm-project/vllm/pull/70473))
+- batch-invariant split-kv decode for triton attention: 70 -> 15 ms per token at 32k context, batch 1, qwen3-8b on a100 ([#69886](https://github.com/vllm-project/vllm/pull/69886))
+- fa4 softcap: gemma-2-9b decode step at batch 32, 4k context, 63.7 -> 13.1 ms on b200 ([#3244](https://github.com/Dao-AILab/flash-attention/pull/3244))
 
 [site](https://devanshi-code18.github.io) · [x](https://x.com/_devanshijain)
